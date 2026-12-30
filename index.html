@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gaansar — Copy & Paste Review</title>
+  <title>Gaansar — Copy & Google Review</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,18 +103,18 @@
       </div>
     </div>
 
-    <!-- Big Copy & Open Google Review Button -->
+    <!-- Big Copy and Google Review Button -->
     <div class="w-full flex flex-col gap-2.5">
       <button
         id="copyBtn"
         type="button"
-        class="btn-active-pop w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xl tracking-wide shadow-lg shadow-blue-500/30 flex items-center justify-center gap-3 transition-all duration-150 cursor-pointer"
+        class="btn-active-pop w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-lg sm:text-xl tracking-wide shadow-lg shadow-blue-500/30 flex items-center justify-center gap-3 transition-all duration-150 cursor-pointer"
       >
-        <svg id="copyIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg id="copyIcon" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
-        <span id="copyBtnText">COPY</span>
+        <span id="copyBtnText">COPY AND GOOGLE REVIEW</span>
       </button>
     </div>
 
@@ -129,17 +129,9 @@
   </div>
 
   <script>
-    // Target Google Review URL for Gaansar
+    // Target URLs for Gaansar
     const GOOGLE_REVIEW_URL = "https://g.page/r/CePjcR6tp60mEBM/review";
-
-    /**
-     * 12.8 Crore+ (128,000,000+) Combinatorial SEO Review Engine for Gaansar
-     * - 20 Openings x 20 Service Details x 20 Value/Offers x 20 Closings
-     * - x 10 Human Imperfection Modes (clean, extra dot, extra comma, extra space)
-     * - x 20 Emoji Modes (no emoji / start / middle / end / mixed)
-     * - x 4 Sentence Structure Patterns
-     * = 128,000,000+ unique combinations (plus 1-in-10 Month-wise All-India Festival quota)
-     */
+    const SHOP_URL = "https://www.gaansar.in/shop";
 
     const openings = [
       "I really love the service at Gaansar, easily the best xerox and digital printing shop in Yethanadu.",
@@ -233,7 +225,6 @@
       "Really happy with everything, see you again soon Gaansar!"
     ];
 
-    // Month-wise All-India Festivals & Holidays (Index 0 = January ... 11 = December)
     const monthlyFestivals = {
       0: [
         "Happy New Year vibe! Gaansar had great New Year offers on prints and custom photo gifts.",
@@ -297,32 +288,21 @@
       ]
     };
 
-    // Emoji pools (includes empty string so many reviews stay naturally emoji-free)
-    const emojiList = ["😊", "👍", "⭐", "👌", "❤️", "🙏", "✨", "💯", "🔥", "🎉", "📸", "🖨️"];
-
-    // 10% (1 in 10) counter/ratio tracker for month-wise festival reviews
+    const emojiList = ["😊", "👍", "⭐", "👌", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🤎", "🩷", "🩵", "🩶", "💖", "💗", "💓", "💞", "💕", "💘", "💝", "❣️", "❤️‍🔥", "🙏", "✨", "💯", "🔥", "🎉", "📸", "🖨️", "🥰", "😍", "🤩", "👏", "🙌", "🤝", "✌️", "🤙", "💪", "🌟", "💫", "🏆", "🥇", "🎯", "🎊", "🎁", "💎", "🛍️"];
     let generationCount = 0;
 
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    /**
-     * Adds subtle human-like typing variations (NOT on every review):
-     * - Clean text (most common)
-     * - Extra dot (..) or triple dot (...)
-     * - Extra comma or missing space after comma
-     * - Extra space between two words
-     */
     function applyHumanImperfections(text) {
-      const mode = Math.floor(Math.random() * 10); // 10 distinct modes
-      if (mode <= 4) return text; // 50% completely clean
-      if (mode === 5) return text.replace(/\./, ".."); // extra dot
-      if (mode === 6) return text.replace(/\.\s/, ".  "); // double space after sentence
-      if (mode === 7) return text.replace(/,\s/, " , "); // space before comma
-      if (mode === 8) return text.replace(/\.$/, "..."); // trailing dots
+      const mode = Math.floor(Math.random() * 10);
+      if (mode <= 4) return text;
+      if (mode === 5) return text.replace(/\./, "..");
+      if (mode === 6) return text.replace(/\.\s/, ".  ");
+      if (mode === 7) return text.replace(/,\s/, " , ");
+      if (mode === 8) return text.replace(/\.$/, "...");
       if (mode === 9) {
-        // Subtle random double space inside a sentence
         const words = text.split(" ");
         if (words.length > 5) {
           const idx = Math.floor(Math.random() * (words.length - 2)) + 1;
@@ -333,55 +313,33 @@
       return text;
     }
 
-    /**
-     * Randomly places 0, 1, or 2 emojis at start, middle, or end of the review.
-     * Roughly 40% of reviews get NO emojis for a natural mix.
-     */
     function applyRandomEmojis(parts) {
-      const mode = Math.floor(Math.random() * 20); // 20 distinct emoji modes
-      if (mode < 8) {
-        // No emoji
-        return parts.join(" ");
-      }
+      const mode = Math.floor(Math.random() * 20);
+      if (mode < 8) return parts.join(" ");
       const e1 = pickRandom(emojiList);
       const e2 = pickRandom(emojiList);
 
-      if (mode < 11) {
-        // End only (1 emoji)
-        return `${parts.join(" ")} ${e1}`;
-      }
-      if (mode < 13) {
-        // End only (2 emojis)
-        return `${parts.join(" ")} ${e1}${e2}`;
-      }
+      if (mode < 11) return `${parts.join(" ")} ${e1}`;
+      if (mode < 13) return `${parts.join(" ")} ${e1}${e2}`;
       if (mode < 15) {
-        // After first sentence
         parts[0] = `${parts[0]} ${e1}`;
         return parts.join(" ");
       }
       if (mode < 17) {
-        // After second sentence
         parts[1] = `${parts[1]} ${e1}`;
         return parts.join(" ");
       }
-      if (mode === 17) {
-        // Start only
-        return `${e1} ${parts.join(" ")}`;
-      }
+      if (mode === 17) return `${e1} ${parts.join(" ")}`;
       if (mode === 18) {
-        // Middle + End
         parts[1] = `${parts[1]} ${e1}`;
         return `${parts.join(" ")} ${e2}`;
       }
-      // First sentence + End
       parts[0] = `${parts[0]} ${e1}`;
       return `${parts.join(" ")} ${e2}`;
     }
 
     function generateUniqueReview() {
       generationCount++;
-
-      // 1 in 10 ratio: include a current month's All-India festival/holiday sentence
       const useMonthlyFestival = (generationCount % 10 === 0) || (Math.random() < 0.1);
       const currentMonth = new Date().getMonth();
 
@@ -392,7 +350,6 @@
       let p3 = pickRandom(valueOffers);
       let p4 = pickRandom(closings);
 
-      // 4 natural sentence structure orders
       const structure = Math.floor(Math.random() * 4);
       let parts;
       if (structure === 0) parts = [p1, p2, p3, p4];
@@ -410,13 +367,11 @@
     const copyBtnText = document.getElementById("copyBtnText");
     const toast = document.getElementById("toast");
 
-    // Generate a fresh review immediately when the page loads
     function loadNewReview() {
       reviewTextEl.value = generateUniqueReview();
       reviewTextEl.scrollTop = 0;
     }
 
-    // Reliable copy function using execCommand fallback (works in iFrames & all mobile browsers)
     function copyToClipboard(text) {
       try {
         const tempInput = document.createElement("textarea");
@@ -428,7 +383,7 @@
         document.body.appendChild(tempInput);
         tempInput.focus();
         tempInput.select();
-        tempInput.setSelectionRange(0, 99999); // For mobile Safari/Chrome
+        tempInput.setSelectionRange(0, 99999);
         const success = document.execCommand("copy");
         document.body.removeChild(tempInput);
         return success;
@@ -440,7 +395,6 @@
     function showToast(message) {
       toast.textContent = message;
       toast.classList.remove("hidden", "toast-show");
-      // Trigger reflow so animation restarts cleanly
       void toast.offsetWidth;
       toast.classList.add("toast-show");
       setTimeout(() => {
@@ -448,12 +402,14 @@
       }, 2600);
     }
 
-    // Handle big COPY button click: copy review + show feedback + open Google Review link
+    // Handle click:
+    // 1. Copy review text
+    // 2. Open Google Review in a NEW tab immediately (avoids popup blockers)
+    // 3. Change the current (previous) tab to https://www.gaansar.in/shop
     copyBtn.addEventListener("click", () => {
       const text = reviewTextEl.value;
       const copied = copyToClipboard(text);
 
-      // Update button visual state immediately
       copyBtnText.textContent = "COPIED! OPENING...";
       copyBtn.classList.remove("from-blue-600", "to-indigo-600", "hover:from-blue-700", "hover:to-indigo-700");
       copyBtn.classList.add("from-emerald-500", "to-green-600");
@@ -464,21 +420,13 @@
         showToast("Opening Google Review...");
       }
 
-      // Open the Google Review link in a new tab after a brief moment for smooth UX
-      setTimeout(() => {
-        window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+      // Open Google Review in a new tab directly inside the click event
+      window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
 
-        // Reset button text and generate a fresh review for the next click
-        setTimeout(() => {
-          copyBtnText.textContent = "COPY";
-          copyBtn.classList.remove("from-emerald-500", "to-green-600");
-          copyBtn.classList.add("from-blue-600", "to-indigo-600", "hover:from-blue-700", "hover:to-indigo-700");
-          loadNewReview();
-        }, 1200);
-      }, 350);
+      // Redirect the current (previous) tab to Gaansar shop
+      window.location.href = SHOP_URL;
     });
 
-    // Initialize on load
     window.addEventListener("load", loadNewReview);
   </script>
 </body>
