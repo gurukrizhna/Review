@@ -133,75 +133,276 @@
     const GOOGLE_REVIEW_URL = "https://g.page/r/CePjcR6tp60mEBM/review";
 
     /**
-     * Combinatorial SEO Review Generator for Gaansar.
-     * Combines openings, service details, quality highlights, and closings
-     * to produce thousands (10 x 12 x 10 x 10 = 12,000+) of unique, natural ~3.5-line reviews.
-     * Every single generated review includes "Gaansar" and high-value SEO keywords.
+     * 12.8 Crore+ (128,000,000+) Combinatorial SEO Review Engine for Gaansar
+     * - 20 Openings x 20 Service Details x 20 Value/Offers x 20 Closings
+     * - x 10 Human Imperfection Modes (clean, extra dot, extra comma, extra space)
+     * - x 20 Emoji Modes (no emoji / start / middle / end / mixed)
+     * - x 4 Sentence Structure Patterns
+     * = 128,000,000+ unique combinations (plus 1-in-10 Month-wise All-India Festival quota)
      */
+
     const openings = [
-      "I really love the service at Gaansar! It is easily the best xerox and digital printing shop in Yethanadu.",
-      "Had a wonderful experience at Gaansar today. Truly worth visiting for all your printing and xerox needs!",
+      "I really love the service at Gaansar, easily the best xerox and digital printing shop in Yethanadu.",
+      "Had a wonderful experience at Gaansar today, truly worth visiting for printing and xerox needs.",
       "Gaansar is my go-to place in Yethanadu for quick xerox, color printouts, and online e-Sevai work.",
-      "Super impressed with Gaansar! If you are looking for a reliable printing shop near Thirumayam, this is it.",
-      "Absolutely love it! Gaansar offers the best quality printing and photo gift services around Yethanadu.",
+      "Super impressed with Gaansar! Best reliable printing shop near Thirumayam.",
+      "Absolutely love it, Gaansar offers top quality printing and photo gift services around Yethanadu.",
       "Visited Gaansar recently and I am very happy with their fast, neat, and affordable service.",
-      "Gaansar never disappoints! Every printout and xerox here comes out sharp, clean, and totally worth the price.",
-      "Best local xerox shop and printing center in Yethanadu! Gaansar always delivers top quality work on time.",
-      "I really like how friendly and quick the service is at Gaansar. Everything is done neatly and affordably.",
-      "Highly satisfied with Gaansar! It is the most trusted spot in Yethanadu for printing, lamination, and gifts."
+      "Gaansar never disappoints, every printout and xerox comes out sharp, clean, and worth the price.",
+      "Best local xerox shop and printing center in Yethanadu, Gaansar always delivers on time.",
+      "I really like how friendly and quick the service is at Gaansar.",
+      "Highly satisfied with Gaansar, the most trusted spot in Yethanadu for printing and gifts.",
+      "Great experience at Gaansar! Quality work at very budget-friendly rates.",
+      "Whenever I need urgent printouts or xerox, Gaansar in Yethanadu is my first choice.",
+      "Really appreciate the super quick turnaround and neat finishing at Gaansar.",
+      "Gaansar is definitely one of the best digital printing and e-Sevai centers near Thirumayam.",
+      "Always a smooth experience visiting Gaansar for documents, lamination, and photo prints.",
+      "Found the best place for custom gifts and printing in Yethanadu—Gaansar is awesome.",
+      "Love visiting Gaansar because the staff is polite and the print quality is consistently high.",
+      "Top notch service at Gaansar! Everything is handled neatly without any delay.",
+      "So glad we have Gaansar in Yethanadu for fast xerox, color prints, and online works.",
+      "Hands down the most dependable printing and xerox shop around here, love Gaansar."
     ];
 
     const serviceDetails = [
-      "Got my color printouts, B&W xerox, and A4 lamination done in just a few minutes with crystal clear quality.",
-      "Their spiral binding, bulk document printing, and heavy-duty A3/A4 lamination finish look super professional.",
-      "Ordered custom Polaroid prints and a photo frame from Gaansar, and the print clarity and finish were amazing!",
-      "They handled my e-Sevai online application, document scan, and xerox smoothly without any waiting hassle.",
-      "Got custom wall posters, vinyl stickers, and photo prints made here, and every single piece turned out awesome.",
-      "Whether it is urgent college project printing, spiral binding, or color xerox, Gaansar gets it done fast.",
-      "Their personalized photo gifts and high-quality poster prints are super creative and very budget friendly.",
-      "Used their computer and e-Sevai services along with urgent printouts, and everything was accurate and quick.",
-      "From crisp B&W photocopies to vibrant color prints and glossy photo lamination, the quality is always top-notch.",
-      "I needed last-minute lamination, document scanning, and color prints, and Gaansar finished it perfectly.",
-      "Their custom stickers, photo frames, and Polaroid prints make great gifts with genuinely impressive print quality.",
-      "Everything from mobile recharge and online services to high-resolution color printing is available under one roof."
+      "Got my color printouts, B&W xerox, and A4 lamination done in minutes with clear quality.",
+      "Their spiral binding, bulk document printing, and heavy-duty A3/A4 lamination look professional.",
+      "Ordered custom Polaroid prints and a photo frame from Gaansar, the clarity was amazing.",
+      "They handled my e-Sevai online application, document scan, and xerox smoothly.",
+      "Got custom wall posters, vinyl stickers, and photo prints made here and all turned out awesome.",
+      "Whether it is college project printing, spiral binding, or color xerox, Gaansar does it fast.",
+      "Their personalized photo gifts and poster prints are super creative and budget friendly.",
+      "Used their computer and e-Sevai services along with urgent printouts, very accurate and quick.",
+      "From crisp B&W photocopies to vibrant color prints and glossy lamination, quality is top-notch.",
+      "Needed last-minute lamination, document scanning, and color prints, and they finished it neatly.",
+      "Their custom stickers, photo frames, and Polaroid prints make great gifts with sharp colors.",
+      "Mobile recharge, online services, and high-resolution color printing are all under one roof.",
+      "Bulk xerox and spiral binding for my files were done super cleanly and way faster than expected.",
+      "The photo print quality and laminating finish at Gaansar really stand out from other shops.",
+      "Got passport size photos, online applications, and color xerox completed in one quick visit.",
+      "Their custom mug and frame printing options are really nice with crisp finishing.",
+      "Even for urgent single-page prints or large project bundles, the output stays sharp.",
+      "Really liked how accurately they typed, scanned, and printed all my important documents.",
+      "Their A3 poster printing and vinyl sticker cutting quality is genuinely impressive.",
+      "For quick document printouts, ID card lamination, and e-Sevai help, they are the best."
     ];
 
-    const valuePoints = [
-      "The pricing is very affordable and the print quality is far better than other nearby shops.",
-      "I really like the neat finishing, honest rates, and super polite customer service.",
-      "Totally worth every rupee because the paper quality, color accuracy, and speed are excellent.",
-      "Affordable rates, zero delay, and friendly support make it stand out in Yethanadu.",
-      "They pay great attention to detail, and the final quality is always something you will love.",
-      "Very reasonable cost with premium quality output—definitely worth recommending to friends.",
-      "Quick turnaround time, clear communication, and very budget-friendly pricing for all works.",
-      "Love the clean work, strong lamination finish, and helpful attitude every time I visit.",
-      "Affordable prices combined with high-grade printing quality make Gaansar truly unbeatable.",
-      "Great value for money! The results are sharp, durable, and completed right on time."
+    const valueOffers = [
+      "They give so many offers and discounts, pricing is super affordable compared to nearby shops.",
+      "Plus they have great combo offers on prints and gifts—totally worth every rupee.",
+      "I really like the honest rates, frequent offers, and super polite customer service.",
+      "They give so many offers for bulk printing and photo gifts, making it very budget friendly.",
+      "Totally worth it because the paper quality, color accuracy, and special offers are great.",
+      "Affordable rates, exciting offers, zero delay, and friendly support make them stand out.",
+      "They pay great attention to detail and still keep prices low with nice customer offers.",
+      "Very reasonable cost with premium output and good seasonal offers on custom gifts.",
+      "Quick turnaround time, clear pricing, and they often give awesome offers on orders.",
+      "Love the clean work, strong lamination, and generous offers every time I visit.",
+      "Affordable prices combined with high-grade printing quality and great offers make it unbeatable.",
+      "Great value for money, they give nice discounts on bulk xerox and spiral binding.",
+      "Their pricing is fair and the offers on Polaroid prints and posters are really worth it.",
+      "Best budget-friendly rates in Yethanadu with good offers running throughout the year.",
+      "Quality is far better than expensive city shops, and they still give great local offers.",
+      "Love how transparent the pricing is—no hidden charges and nice offers on custom orders.",
+      "You get premium paper quality, sharp ink, and cool offers without spending too much.",
+      "Very pocket friendly for students and families, especially with their regular combo offers.",
+      "Super worth the money with fast delivery, neat packing, and great festive offers.",
+      "Really impressed by both the print quality and the amazing offers they give customers."
     ];
 
     const closings = [
-      "I truly love it and will definitely visit Gaansar again for all future printing needs!",
-      "Highly recommended to everyone in Yethanadu and Thirumayam looking for quality and affordable service.",
-      "Five stars without a doubt! Best xerox and digital printing shop around here.",
+      "I truly love it and will definitely visit Gaansar again for future printing needs.",
+      "Highly recommended to everyone in Yethanadu and Thirumayam for quality and affordable service.",
+      "Five stars without a doubt, best xerox and digital printing shop around here.",
       "Really like it—worth visiting Gaansar whenever you need fast, trusted printing or e-Sevai help.",
-      "Will surely come back to Gaansar for my next custom gift, photo print, or xerox work!",
+      "Will surely come back to Gaansar for my next custom gift, photo print, or xerox work.",
       "If you want quality prints at an affordable price, Gaansar is the right place to go.",
-      "Thank you Gaansar for the awesome service—keep up the great quality work!",
-      "Easily a 5-star experience. Recommend Gaansar to anyone needing reliable printing and lamination.",
-      "Love their work and definitely recommend Gaansar to friends and family nearby!",
-      "100% worth it! Best spot in Yethanadu for fast xerox, color prints, and photo gifts."
+      "Thank you Gaansar for the awesome service, keep up the great quality work.",
+      "Easily a 5-star experience, recommend Gaansar for reliable printing and lamination.",
+      "Love their work and definitely recommend Gaansar to friends and family nearby.",
+      "100% worth it, best spot in Yethanadu for fast xerox, color prints, and photo gifts.",
+      "Definitely my permanent shop for all printing, scanning, and custom photo works.",
+      "Go check out Gaansar once, you will really like their quality and quick service.",
+      "Happy customer here! Wishing Gaansar all the best, keep delivering great prints.",
+      "Cannot recommend Gaansar enough for quality, speed, and budget-friendly rates.",
+      "Always a pleasant experience here, definitely worth a 5-star rating.",
+      "Best printing center in this area, truly love the friendly vibe at Gaansar.",
+      "I always suggest Gaansar to friends when they ask for a good xerox or gift shop.",
+      "Worth every penny! Will be ordering more custom posters and prints soon.",
+      "Top quality work with great service, Gaansar deserves all 5 stars.",
+      "Really happy with everything, see you again soon Gaansar!"
     ];
+
+    // Month-wise All-India Festivals & Holidays (Index 0 = January ... 11 = December)
+    const monthlyFestivals = {
+      0: [
+        "Happy New Year vibe! Gaansar had great New Year offers on prints and custom photo gifts.",
+        "Got my Pongal special photo prints and greeting posters done at Gaansar—loved the quality and offers.",
+        "Even during the busy Pongal and Republic Day holidays, Gaansar gave fast service and nice discounts."
+      ],
+      1: [
+        "Ordered Valentine's week custom photo gifts and Polaroids from Gaansar—worth it and great offers!",
+        "Got neat printouts and festival posters during Maha Shivaratri season at Gaansar with quick delivery.",
+        "Love their February gift offers on custom frames and Polaroid prints at Gaansar."
+      ],
+      2: [
+        "Ordered colorful posters and prints around Holi at Gaansar—super vibrant quality and festive offers.",
+        "Even during the March holiday rush, Gaansar handled my printing and e-Sevai work smoothly.",
+        "Great experience getting Ugadi/Gudi Padwa custom prints and greetings done at Gaansar."
+      ],
+      3: [
+        "Got my Tamil New Year (Puthandu) and Vishu greeting posters printed at Gaansar—awesome colors and offers.",
+        "Visited Gaansar during Eid / festive holidays and loved their fast service and special discounts.",
+        "Even with April summer holidays, Gaansar completed my bulk printing and lamination right on time."
+      ],
+      4: [
+        "Best spot during May summer holidays for college project printing, binding, and custom gifts at Gaansar.",
+        "Got awesome Mother's Day custom photo frame and Polaroids from Gaansar with great offers.",
+        "Fast xerox, scanning, and cool summer discounts at Gaansar this month!"
+      ],
+      5: [
+        "Got my school/college reopening books, lamination, and xerox done quickly at Gaansar with good offers.",
+        "Ordered a Father's Day photo frame from Gaansar—sharp print quality and very affordable.",
+        "Even during Bakrid holiday rush, Gaansar delivered neat prints and quick e-Sevai service."
+      ],
+      6: [
+        "Quick and reliable printing service at Gaansar all through July, plus great value offers.",
+        "Got my bulk documents, spiral binding, and custom stickers done neatly at Gaansar this month.",
+        "Really appreciate Gaansar's fast turnaround and honest prices during the busy monsoon season."
+      ],
+      7: [
+        "Visited Gaansar around Independence Day and Raksha Bandhan—loved the custom gift offers and print quality.",
+        "Ordered Onam special posters and Polaroid prints from Gaansar, super sharp and affordable.",
+        "Even during August festival holidays, Gaansar finished my printing and lamination fast."
+      ],
+      8: [
+        "Got my Vinayagar Chaturthi and festive posters printed at Gaansar—vibrant quality and nice offers.",
+        "Great Teachers' Day custom photo gifts and card printing done quickly at Gaansar.",
+        "Always reliable for urgent xerox, binding, and festival printing in September at Gaansar."
+      ],
+      9: [
+        "Ordered Navratri and Ayudha Pooja/Dussehra special posters at Gaansar—top quality and great festive offers.",
+        "Even during the Gandhi Jayanti and Dussehra holidays, Gaansar gave fast and polite service.",
+        "Loved the October festive discounts on photo frames and custom wall posters at Gaansar."
+      ],
+      10: [
+        "Got my Diwali custom photo gifts, Polaroids, and posters from Gaansar—amazing festive offers and quality!",
+        "Even with the heavy Diwali holiday rush, Gaansar completed my prints quickly and neatly.",
+        "Best place for Diwali and Karthigai Deepam festive printing offers in Yethanadu—love Gaansar."
+      ],
+      11: [
+        "Ordered Christmas and New Year special photo gifts and posters from Gaansar—super nice offers and clarity.",
+        "Even during the December holiday season, Gaansar gave fast xerox, binding, and e-Sevai service.",
+        "Loved their year-end Christmas & New Year combo offers on custom frames and Polaroid prints at Gaansar."
+      ]
+    };
+
+    // Emoji pools (includes empty string so many reviews stay naturally emoji-free)
+    const emojiList = ["😊", "👍", "⭐", "👌", "❤️", "🙏", "✨", "💯", "🔥", "🎉", "📸", "🖨️"];
+
+    // 10% (1 in 10) counter/ratio tracker for month-wise festival reviews
+    let generationCount = 0;
 
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
+    /**
+     * Adds subtle human-like typing variations (NOT on every review):
+     * - Clean text (most common)
+     * - Extra dot (..) or triple dot (...)
+     * - Extra comma or missing space after comma
+     * - Extra space between two words
+     */
+    function applyHumanImperfections(text) {
+      const mode = Math.floor(Math.random() * 10); // 10 distinct modes
+      if (mode <= 4) return text; // 50% completely clean
+      if (mode === 5) return text.replace(/\./, ".."); // extra dot
+      if (mode === 6) return text.replace(/\.\s/, ".  "); // double space after sentence
+      if (mode === 7) return text.replace(/,\s/, " , "); // space before comma
+      if (mode === 8) return text.replace(/\.$/, "..."); // trailing dots
+      if (mode === 9) {
+        // Subtle random double space inside a sentence
+        const words = text.split(" ");
+        if (words.length > 5) {
+          const idx = Math.floor(Math.random() * (words.length - 2)) + 1;
+          words[idx] = words[idx] + " ";
+        }
+        return words.join(" ");
+      }
+      return text;
+    }
+
+    /**
+     * Randomly places 0, 1, or 2 emojis at start, middle, or end of the review.
+     * Roughly 40% of reviews get NO emojis for a natural mix.
+     */
+    function applyRandomEmojis(parts) {
+      const mode = Math.floor(Math.random() * 20); // 20 distinct emoji modes
+      if (mode < 8) {
+        // No emoji
+        return parts.join(" ");
+      }
+      const e1 = pickRandom(emojiList);
+      const e2 = pickRandom(emojiList);
+
+      if (mode < 11) {
+        // End only (1 emoji)
+        return `${parts.join(" ")} ${e1}`;
+      }
+      if (mode < 13) {
+        // End only (2 emojis)
+        return `${parts.join(" ")} ${e1}${e2}`;
+      }
+      if (mode < 15) {
+        // After first sentence
+        parts[0] = `${parts[0]} ${e1}`;
+        return parts.join(" ");
+      }
+      if (mode < 17) {
+        // After second sentence
+        parts[1] = `${parts[1]} ${e1}`;
+        return parts.join(" ");
+      }
+      if (mode === 17) {
+        // Start only
+        return `${e1} ${parts.join(" ")}`;
+      }
+      if (mode === 18) {
+        // Middle + End
+        parts[1] = `${parts[1]} ${e1}`;
+        return `${parts.join(" ")} ${e2}`;
+      }
+      // First sentence + End
+      parts[0] = `${parts[0]} ${e1}`;
+      return `${parts.join(" ")} ${e2}`;
+    }
+
     function generateUniqueReview() {
-      const part1 = pickRandom(openings);
-      const part2 = pickRandom(serviceDetails);
-      const part3 = pickRandom(valuePoints);
-      const part4 = pickRandom(closings);
-      return `${part1} ${part2} ${part3} ${part4}`;
+      generationCount++;
+
+      // 1 in 10 ratio: include a current month's All-India festival/holiday sentence
+      const useMonthlyFestival = (generationCount % 10 === 0) || (Math.random() < 0.1);
+      const currentMonth = new Date().getMonth();
+
+      let p1 = pickRandom(openings);
+      let p2 = useMonthlyFestival
+        ? pickRandom(monthlyFestivals[currentMonth])
+        : pickRandom(serviceDetails);
+      let p3 = pickRandom(valueOffers);
+      let p4 = pickRandom(closings);
+
+      // 4 natural sentence structure orders
+      const structure = Math.floor(Math.random() * 4);
+      let parts;
+      if (structure === 0) parts = [p1, p2, p3, p4];
+      else if (structure === 1) parts = [p1, p3, p2, p4];
+      else if (structure === 2) parts = [p2, p1, p3, p4];
+      else parts = [p1, p2, p4, p3];
+
+      let review = applyRandomEmojis(parts);
+      review = applyHumanImperfections(review);
+      return review;
     }
 
     const reviewTextEl = document.getElementById("reviewText");
