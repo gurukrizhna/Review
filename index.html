@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gaansar — Copy & Paste Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Lock viewport to prevent outer page scrolling on mobile & desktop */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #eff6ff 0%, #f8fafc 45%, #fefce8 100%);
+    }
+
+    /* Subtle custom scrollbar inside the review box only */
+    .review-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .review-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .review-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .review-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Soft shimmer/pulse for the main CTA button */
+    @keyframes subtlePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .btn-active-pop:active {
+      transform: scale(0.97);
+    }
+
+    /* Golden star glow */
+    .star-glow {
+      filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.35));
+    }
+
+    /* Toast slide animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+  <!-- Main Single-Screen Card (No outer scroll needed) -->
+  <main class="w-full max-w-md bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xl shadow-slate-200/70 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between gap-5">
+
+    <!-- Top Heading -->
+    <div class="text-center w-full">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Copy ! Paste <span class="inline-block animate-bounce" style="animation-duration: 2.2s;">😊</span>
+      </h1>
+
+      <!-- 5 Golden Review Stars -->
+      <div class="flex items-center justify-center gap-1.5 mt-3" aria-label="5 out of 5 stars">
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 star-glow fill-current" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 star-glow fill-current" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 star-glow fill-current" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 star-glow fill-current" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 star-glow fill-current" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Non-Editable, Scrollable Review Textarea Box -->
+    <div class="w-full">
+      <div class="relative bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 shadow-inner">
+        <textarea
+          id="reviewText"
+          readonly
+          aria-label="Generated Google Review"
+          class="review-scroll w-full h-32 sm:h-36 bg-transparent border-0 outline-none resize-none text-slate-800 text-[15px] sm:text-base leading-relaxed font-medium cursor-default select-text"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Big Copy & Open Google Review Button -->
+    <div class="w-full flex flex-col gap-2.5">
+      <button
+        id="copyBtn"
+        type="button"
+        class="btn-active-pop w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xl tracking-wide shadow-lg shadow-blue-500/30 flex items-center justify-center gap-3 transition-all duration-150 cursor-pointer"
+      >
+        <svg id="copyIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnText">COPY</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Subtle Floating Toast Notification (replaces alert) -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-xl z-50 whitespace-nowrap"
+  >
+    Copied! Opening Google Review...
+  </div>
+
+  <script>
+    // Target Google Review URL for Gaansar
+    const GOOGLE_REVIEW_URL = "https://g.page/r/CePjcR6tp60mEBM/review";
+
+    /**
+     * Combinatorial SEO Review Generator for Gaansar.
+     * Combines openings, service details, quality highlights, and closings
+     * to produce thousands (10 x 12 x 10 x 10 = 12,000+) of unique, natural ~3.5-line reviews.
+     * Every single generated review includes "Gaansar" and high-value SEO keywords.
+     */
+    const openings = [
+      "I really love the service at Gaansar! It is easily the best xerox and digital printing shop in Yethanadu.",
+      "Had a wonderful experience at Gaansar today. Truly worth visiting for all your printing and xerox needs!",
+      "Gaansar is my go-to place in Yethanadu for quick xerox, color printouts, and online e-Sevai work.",
+      "Super impressed with Gaansar! If you are looking for a reliable printing shop near Thirumayam, this is it.",
+      "Absolutely love it! Gaansar offers the best quality printing and photo gift services around Yethanadu.",
+      "Visited Gaansar recently and I am very happy with their fast, neat, and affordable service.",
+      "Gaansar never disappoints! Every printout and xerox here comes out sharp, clean, and totally worth the price.",
+      "Best local xerox shop and printing center in Yethanadu! Gaansar always delivers top quality work on time.",
+      "I really like how friendly and quick the service is at Gaansar. Everything is done neatly and affordably.",
+      "Highly satisfied with Gaansar! It is the most trusted spot in Yethanadu for printing, lamination, and gifts."
+    ];
+
+    const serviceDetails = [
+      "Got my color printouts, B&W xerox, and A4 lamination done in just a few minutes with crystal clear quality.",
+      "Their spiral binding, bulk document printing, and heavy-duty A3/A4 lamination finish look super professional.",
+      "Ordered custom Polaroid prints and a photo frame from Gaansar, and the print clarity and finish were amazing!",
+      "They handled my e-Sevai online application, document scan, and xerox smoothly without any waiting hassle.",
+      "Got custom wall posters, vinyl stickers, and photo prints made here, and every single piece turned out awesome.",
+      "Whether it is urgent college project printing, spiral binding, or color xerox, Gaansar gets it done fast.",
+      "Their personalized photo gifts and high-quality poster prints are super creative and very budget friendly.",
+      "Used their computer and e-Sevai services along with urgent printouts, and everything was accurate and quick.",
+      "From crisp B&W photocopies to vibrant color prints and glossy photo lamination, the quality is always top-notch.",
+      "I needed last-minute lamination, document scanning, and color prints, and Gaansar finished it perfectly.",
+      "Their custom stickers, photo frames, and Polaroid prints make great gifts with genuinely impressive print quality.",
+      "Everything from mobile recharge and online services to high-resolution color printing is available under one roof."
+    ];
+
+    const valuePoints = [
+      "The pricing is very affordable and the print quality is far better than other nearby shops.",
+      "I really like the neat finishing, honest rates, and super polite customer service.",
+      "Totally worth every rupee because the paper quality, color accuracy, and speed are excellent.",
+      "Affordable rates, zero delay, and friendly support make it stand out in Yethanadu.",
+      "They pay great attention to detail, and the final quality is always something you will love.",
+      "Very reasonable cost with premium quality output—definitely worth recommending to friends.",
+      "Quick turnaround time, clear communication, and very budget-friendly pricing for all works.",
+      "Love the clean work, strong lamination finish, and helpful attitude every time I visit.",
+      "Affordable prices combined with high-grade printing quality make Gaansar truly unbeatable.",
+      "Great value for money! The results are sharp, durable, and completed right on time."
+    ];
+
+    const closings = [
+      "I truly love it and will definitely visit Gaansar again for all future printing needs!",
+      "Highly recommended to everyone in Yethanadu and Thirumayam looking for quality and affordable service.",
+      "Five stars without a doubt! Best xerox and digital printing shop around here.",
+      "Really like it—worth visiting Gaansar whenever you need fast, trusted printing or e-Sevai help.",
+      "Will surely come back to Gaansar for my next custom gift, photo print, or xerox work!",
+      "If you want quality prints at an affordable price, Gaansar is the right place to go.",
+      "Thank you Gaansar for the awesome service—keep up the great quality work!",
+      "Easily a 5-star experience. Recommend Gaansar to anyone needing reliable printing and lamination.",
+      "Love their work and definitely recommend Gaansar to friends and family nearby!",
+      "100% worth it! Best spot in Yethanadu for fast xerox, color prints, and photo gifts."
+    ];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateUniqueReview() {
+      const part1 = pickRandom(openings);
+      const part2 = pickRandom(serviceDetails);
+      const part3 = pickRandom(valuePoints);
+      const part4 = pickRandom(closings);
+      return `${part1} ${part2} ${part3} ${part4}`;
+    }
+
+    const reviewTextEl = document.getElementById("reviewText");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyBtnText = document.getElementById("copyBtnText");
+    const toast = document.getElementById("toast");
+
+    // Generate a fresh review immediately when the page loads
+    function loadNewReview() {
+      reviewTextEl.value = generateUniqueReview();
+      reviewTextEl.scrollTop = 0;
+    }
+
+    // Reliable copy function using execCommand fallback (works in iFrames & all mobile browsers)
+    function copyToClipboard(text) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.top = "-9999px";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999); // For mobile Safari/Chrome
+        const success = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        return success;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("hidden", "toast-show");
+      // Trigger reflow so animation restarts cleanly
+      void toast.offsetWidth;
+      toast.classList.add("toast-show");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    // Handle big COPY button click: copy review + show feedback + open Google Review link
+    copyBtn.addEventListener("click", () => {
+      const text = reviewTextEl.value;
+      const copied = copyToClipboard(text);
+
+      // Update button visual state immediately
+      copyBtnText.textContent = "COPIED! OPENING...";
+      copyBtn.classList.remove("from-blue-600", "to-indigo-600", "hover:from-blue-700", "hover:to-indigo-700");
+      copyBtn.classList.add("from-emerald-500", "to-green-600");
+
+      if (copied) {
+        showToast("Review copied! Opening Google Review...");
+      } else {
+        showToast("Opening Google Review...");
+      }
+
+      // Open the Google Review link in a new tab after a brief moment for smooth UX
+      setTimeout(() => {
+        window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+
+        // Reset button text and generate a fresh review for the next click
+        setTimeout(() => {
+          copyBtnText.textContent = "COPY";
+          copyBtn.classList.remove("from-emerald-500", "to-green-600");
+          copyBtn.classList.add("from-blue-600", "to-indigo-600", "hover:from-blue-700", "hover:to-indigo-700");
+          loadNewReview();
+        }, 1200);
+      }, 350);
+    });
+
+    // Initialize on load
+    window.addEventListener("load", loadNewReview);
+  </script>
+</body>
+</html>
