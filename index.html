@@ -35,12 +35,7 @@
       background: #94a3b8;
     }
 
-    /* Soft shimmer/pulse for the main CTA button */
-    @keyframes subtlePop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
+    /* Soft press feedback for main CTA button */
     .btn-active-pop:active {
       transform: scale(0.97);
     }
@@ -60,7 +55,25 @@
     }
   </style>
 </head>
-<body class="flex items-center justify-center p-4 sm:p-6">
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 gap-4">
+
+  <!-- Brand & Google Logos -->
+  <div class="flex items-center justify-center gap-4 sm:gap-5">
+    <img
+      src="https://raw.githubusercontent.com/gurukrizhna/Review/main/20261231_063423_0000.png"
+      alt="Gaansar Logo"
+      class="h-11 sm:h-14 w-auto object-contain"
+    />
+    <span class="h-8 w-px bg-slate-300"></span>
+    <svg class="h-7 sm:h-8 w-auto" viewBox="0 0 272 92" aria-label="Google Logo">
+      <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+      <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+      <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+      <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
+    </svg>
+  </div>
 
   <!-- Main Single-Screen Card (No outer scroll needed) -->
   <main class="w-full max-w-md bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xl shadow-slate-200/70 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between gap-5">
@@ -129,10 +142,12 @@
   </div>
 
   <script>
-    // Target URLs for Gaansar
+    // Target Google Review URL & Gaansar Shop Redirect URL
     const GOOGLE_REVIEW_URL = "https://g.page/r/CePjcR6tp60mEBM/review";
-    const SHOP_URL = "https://www.gaansar.in/shop";
+    const GAANSAR_SHOP_URL = "https://www.gaansar.in/shop";
 
+    // English review pools (Gaansar)
+    // 20 x 20 x 20 x 20 x 4 structures x 20 emoji modes x 10 imperfection modes = 128,000,000+ English variations
     const openings = [
       "I really love the service at Gaansar, easily the best xerox and digital printing shop in Yethanadu.",
       "Had a wonderful experience at Gaansar today, truly worth visiting for printing and xerox needs.",
@@ -225,6 +240,7 @@
       "Really happy with everything, see you again soon Gaansar!"
     ];
 
+    // Month-wise festival/holiday sentences (1 out of 10 rotation)
     const monthlyFestivals = {
       0: [
         "Happy New Year vibe! Gaansar had great New Year offers on prints and custom photo gifts.",
@@ -288,7 +304,70 @@
       ]
     };
 
-    const emojiList = ["😊", "👍", "⭐", "👌", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🤎", "🩷", "🩵", "🩶", "💖", "💗", "💓", "💞", "💕", "💘", "💝", "❣️", "❤️‍🔥", "🙏", "✨", "💯", "🔥", "🎉", "📸", "🖨️", "🥰", "😍", "🤩", "👏", "🙌", "🤝", "✌️", "🤙", "💪", "🌟", "💫", "🏆", "🥇", "🎯", "🎊", "🎁", "💎", "🛍️"];
+    // Tamil review pools using exact brand name: கான்சார்
+    // 10 x 10 x 10 x 10 x 4 structures x 20 emoji modes x 10 imperfection modes = 8,000,000+ Tamil variations
+    const taOpenings = [
+      "கான்சார் கடையின் சேவை மிகவும் அருமையாக உள்ளது, எத்தனாட்டில் சிறந்த ஜெராக்ஸ் மற்றும் பிரிண்டிங் கடை.",
+      "இன்று கான்சார் சென்றிருந்தேன், மிகவும் வேகமாகவும் நேர்த்தியாகவும் வேலை செய்து கொடுத்தார்கள்.",
+      "ஜெராக்ஸ், கலர் பிரிண்ட் மற்றும் இ-சேவை பணிகளுக்கு எத்தனாட்டில் என் முதல் தேர்வு கான்சார் தான்.",
+      "கான்சார் கடை சேவை மிகவும் நம்பகமானது மற்றும் திருப்திகரமாக இருந்தது.",
+      "எத்தனாட்டில் தரமான பிரிண்டிங் மற்றும் போட்டோ கிஃப்ட் வாங்க கான்சார் சிறந்த இடம்.",
+      "கான்சார் பணியாளர்கள் மிகவும் பணிவாகவும் வேகமாகவும் சேவை செய்கிறார்கள்.",
+      "எந்த பிரிண்ட் அவுட் எடுத்தாலும் கான்சார் கடையில் மிகவும் தெளிவாகவும் தரமாகவும் கிடைக்கிறது.",
+      "குறைந்த விலையில் சிறந்த ஜெராக்ஸ் மற்றும் ஆன்லைன் சேவைக்கு கான்சார் மிகவும் நல்ல இடம்.",
+      "கான்சார் கடையில் வாடிக்கையாளர் சேவை மற்றும் வேகம் இரண்டும் அருமை.",
+      "திருமயம் பகுதியில் சிறந்த டிஜிட்டல் பிரிண்டிங் மற்றும் இ-சேவை மையம் கான்சார்."
+    ];
+
+    const taServiceDetails = [
+      "கலர் பிரிண்ட், ஜெராக்ஸ் மற்றும் லேமினேஷன் வேலைகளை சில நிமிடங்களிலேயே நேர்த்தியாக முடித்துக் கொடுத்தார்கள்.",
+      "ஸ்பைரல் பைண்டிங் மற்றும் முக்கிய ஆவணப் பிரிண்டிங் மிகவும் தரமாக இருந்தது.",
+      "கான்சார் கடையில் போலராய்டு பிரிண்ட் மற்றும் போட்டோ பிரேம் வாங்கினேன், தரம் மிகச் சிறப்பு.",
+      "இ-சேவை ஆன்லைன் விண்ணப்பம் மற்றும் ஸ்கேனிங் வேலைகளை மிகவும் துல்லியமாகச் செய்து கொடுத்தார்கள்.",
+      "கஸ்டம் போஸ்டர் மற்றும் ஸ்டிக்கர் பிரிண்டிங் வேலைகள் எதிர்பார்த்ததை விட நன்றாக வந்தன.",
+      "கல்லூரி ப்ராஜெக்ட் பிரிண்டிங் மற்றும் பைண்டிங் வேலைக்கு கான்சார் மிகவும் உதவியாக இருந்தது.",
+      "பாஸ்போர்ட் சைஸ் போட்டோ, ஆன்லைன் சேவை மற்றும் ஜெராக்ஸ் அனைத்தும் ஒரே இடத்தில் எளிதாக முடிந்தது.",
+      "போட்டோ கிஃப்ட் மற்றும் பிரேம் பிரிண்டிங் மிகவும் நேர்த்தியாகவும் தெளிவாகவும் உள்ளது.",
+      "அவசர பிரிண்ட் அவுட் எடுத்தாலும் துல்லியமாகவும் சுத்தமாகவும் தருகிறார்கள்.",
+      "மொபைல் ரீசார்ஜ், இ-சேவை மற்றும் தரமான கலர் பிரிண்ட் அனைத்தும் இங்கே கிடைக்கிறது."
+    ];
+
+    const taValueOffers = [
+      "நிறைய ஆஃபர்களும் தள்ளுபடிகளும் தருகிறார்கள், விலையும் மிகவும் நியாயமாக உள்ளது.",
+      "பக்கத்துக் கடைகளை விட கான்சார் கடையில் விலை மிகவும் குறைவு மற்றும் தரம் அதிகம்.",
+      "மொத்தமாக பிரிண்ட் எடுத்தால் நல்ல ஆஃபர்கள் கிடைக்கின்றன, பணத்திற்கு முழு மதிப்பு.",
+      "மிகவும் நேர்மையான விலை மற்றும் அடிக்கடி நல்ல சலுகைகள் வழங்குகிறார்கள்.",
+      "பட்ஜெட்டுக்கு ஏற்ற விலையில் சிறந்த காகிதத் தரம் மற்றும் கலர் பிரிண்ட் கிடைக்கிறது.",
+      "கூடுதல் கட்டணம் இல்லாமல் வெளிப்படையான விலை மற்றும் நல்ல ஆஃபர்கள் தருகிறார்கள்.",
+      "மாணவர்களுக்கும் குடும்பங்களுக்கும் மிகவும் ஏற்ற குறைந்த விலை மற்றும் காம்போ ஆஃபர்கள் உள்ளன.",
+      "வேகமான சேவையுடன் சிறந்த ஆஃபர்களும் கிடைப்பது மிகவும் பிடித்துள்ளது.",
+      "விலை குறைவாக இருந்தாலும் பிரிண்ட் தரத்தில் எந்தக் குறையும் இல்லை.",
+      "பண்டிகை மற்றும் வழக்கமான நாட்களில் நல்ல சலுகைகள் வழங்குகிறார்கள்."
+    ];
+
+    const taClosings = [
+      "எனக்கு மிகவும் பிடித்துள்ளது, கண்டிப்பாக மீண்டும் கான்சார் கடைக்கு வருவேன்.",
+      "எத்தனாடு மற்றும் திருமயம் பகுதி மக்களுக்கு கான்சார் கடையை நிச்சயம் பரிந்துரைக்கிறேன்.",
+      "தயக்கமின்றி 5 ஸ்டார் கொடுக்கலாம், சிறந்த ஜெராக்ஸ் மற்றும் பிரிண்டிங் கடை.",
+      "நண்பர்கள் மற்றும் குடும்பத்தினருக்கும் கான்சார் கடையைப் பரிந்துரைப்பேன்.",
+      "தரமான சேவைக்கு மிக்க நன்றி கான்சார், இப்படியே தொடருங்கள்.",
+      "விரைவான மற்றும் நம்பகமான பிரிண்டிங் வேலைக்கு கான்சார் தான் சரியான இடம்.",
+      "மீண்டும் என் அடுத்த போட்டோ கிஃப்ட் மற்றும் ஜெராக்ஸ் வேலைக்கு இங்கேயே வருவேன்.",
+      "ஒருமுறை சென்று பாருங்கள், கான்சார் கடையின் தரம் மற்றும் வேகம் உங்களுக்கும் பிடிக்கும்.",
+      "மிகவும் மகிழ்ச்சியான அனுபவம், கான்சார் கடைக்கு எனது 5 ஸ்டார் வாழ்த்துகள்.",
+      "அருமையான வேலை, சிறந்த சேவை — கண்டிப்பாக கான்சார் கடையைத் தேர்வு செய்யுங்கள்."
+    ];
+
+    // Expanded 50-emoji pool (includes color hearts & positivity/printing emojis)
+    const emojiList = [
+      "😊", "👍", "⭐", "👌", "❤️", "🧡", "💛", "💚", "💙", "💜",
+      "🖤", "🤍", "🤎", "🩷", "🩵", "🩶", "💖", "💗", "💓", "💞",
+      "💕", "💘", "💝", "❣️", "❤️‍🔥", "🙏", "✨", "💯", "🔥", "🎉",
+      "📸", "🖨️", "🥰", "😍", "🤩", "👏", "🙌", "🤝", "✌️", "🤙",
+      "💪", "🌟", "💫", "🏆", "🥇", "🎯", "🎊", "🎁", "💎", "🛍️"
+    ];
+
+    // Exact 10-review rotation: 7 Full English (0..6), 2 Full Tamil (7, 8), 1 Month-wise Festival (9)
     let generationCount = 0;
 
     function pickRandom(arr) {
@@ -313,42 +392,60 @@
       return text;
     }
 
+    // Clone parts before modifying so caller arrays are never mutated in place
     function applyRandomEmojis(parts) {
+      const out = [...parts];
       const mode = Math.floor(Math.random() * 20);
-      if (mode < 8) return parts.join(" ");
+      if (mode < 8) return out.join(" ");
+
       const e1 = pickRandom(emojiList);
       const e2 = pickRandom(emojiList);
 
-      if (mode < 11) return `${parts.join(" ")} ${e1}`;
-      if (mode < 13) return `${parts.join(" ")} ${e1}${e2}`;
+      if (mode < 11) return `${out.join(" ")} ${e1}`;
+      if (mode < 13) return `${out.join(" ")} ${e1}${e2}`;
       if (mode < 15) {
-        parts[0] = `${parts[0]} ${e1}`;
-        return parts.join(" ");
+        out[0] = `${out[0]} ${e1}`;
+        return out.join(" ");
       }
       if (mode < 17) {
-        parts[1] = `${parts[1]} ${e1}`;
-        return parts.join(" ");
+        out[1] = `${out[1]} ${e1}`;
+        return out.join(" ");
       }
-      if (mode === 17) return `${e1} ${parts.join(" ")}`;
+      if (mode === 17) return `${e1} ${out.join(" ")}`;
       if (mode === 18) {
-        parts[1] = `${parts[1]} ${e1}`;
-        return `${parts.join(" ")} ${e2}`;
+        out[1] = `${out[1]} ${e1}`;
+        return `${out.join(" ")} ${e2}`;
       }
-      parts[0] = `${parts[0]} ${e1}`;
-      return `${parts.join(" ")} ${e2}`;
+      out[0] = `${out[0]} ${e1}`;
+      return `${out.join(" ")} ${e2}`;
     }
 
     function generateUniqueReview() {
+      const slot = generationCount % 10;
       generationCount++;
-      const useMonthlyFestival = (generationCount % 10 === 0) || (Math.random() < 0.1);
       const currentMonth = new Date().getMonth();
 
-      let p1 = pickRandom(openings);
-      let p2 = useMonthlyFestival
-        ? pickRandom(monthlyFestivals[currentMonth])
-        : pickRandom(serviceDetails);
-      let p3 = pickRandom(valueOffers);
-      let p4 = pickRandom(closings);
+      let p1, p2, p3, p4;
+
+      if (slot === 7 || slot === 8) {
+        // 2 out of 10: Full Tamil review (கான்சார்)
+        p1 = pickRandom(taOpenings);
+        p2 = pickRandom(taServiceDetails);
+        p3 = pickRandom(taValueOffers);
+        p4 = pickRandom(taClosings);
+      } else if (slot === 9) {
+        // 1 out of 10: Month-wise festival/holiday review
+        p1 = pickRandom(openings);
+        p2 = pickRandom(monthlyFestivals[currentMonth]);
+        p3 = pickRandom(valueOffers);
+        p4 = pickRandom(closings);
+      } else {
+        // 7 out of 10: Full English review (Gaansar)
+        p1 = pickRandom(openings);
+        p2 = pickRandom(serviceDetails);
+        p3 = pickRandom(valueOffers);
+        p4 = pickRandom(closings);
+      }
 
       const structure = Math.floor(Math.random() * 4);
       let parts;
@@ -372,7 +469,14 @@
       reviewTextEl.scrollTop = 0;
     }
 
-    function copyToClipboard(text) {
+    // Modern Clipboard API first, with reliable execCommand fallback for iFrames & older mobile browsers
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
       try {
         const tempInput = document.createElement("textarea");
         tempInput.value = text;
@@ -403,28 +507,24 @@
     }
 
     // Handle click:
-    // 1. Copy review text
-    // 2. Open Google Review in a NEW tab immediately (avoids popup blockers)
-    // 3. Change the current (previous) tab to https://www.gaansar.in/shop
-    copyBtn.addEventListener("click", () => {
+    // 1. Copy review text (with modern Clipboard API + fallback)
+    // 2. Open Google Review in a new tab immediately (avoids popup blockers)
+    // 3. Delay redirect slightly so user sees copied feedback before navigating to Gaansar Shop
+    copyBtn.addEventListener("click", async () => {
       const text = reviewTextEl.value;
-      const copied = copyToClipboard(text);
+      const copied = await copyToClipboard(text);
 
-      copyBtnText.textContent = "COPIED! OPENING...";
+      copyBtnText.textContent = copied ? "COPIED! OPENING..." : "OPENING REVIEW...";
       copyBtn.classList.remove("from-blue-600", "to-indigo-600", "hover:from-blue-700", "hover:to-indigo-700");
       copyBtn.classList.add("from-emerald-500", "to-green-600");
 
-      if (copied) {
-        showToast("Review copied! Opening Google Review...");
-      } else {
-        showToast("Opening Google Review...");
-      }
+      showToast(copied ? "Review copied! Opening Google Review..." : "Opening Google Review...");
 
-      // Open Google Review in a new tab directly inside the click event
       window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
 
-      // Redirect the current (previous) tab to Gaansar shop
-      window.location.href = SHOP_URL;
+      setTimeout(() => {
+        window.location.href = GAANSAR_SHOP_URL;
+      }, 700);
     });
 
     window.addEventListener("load", loadNewReview);
